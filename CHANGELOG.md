@@ -1,5 +1,15 @@
 # Changelog
 
+## V14.2 · 2026-12-23
+
+### Fixed
+- Without Gacha Setup, cast shadows now follow **Rig Light Dir**. They used a fixed direction before, so a character could end up fully in shadow.
+- Goo Engine: transparent cut-outs such as lace no longer turn black.
+
+### Compatibility
+- The look with Gacha Setup and with the default settings has not changed.
+- To update a project, bring in the new materials with **Append**.
+
 ## V14.1 · 2026-12-23
 
 ### Added
