@@ -2,31 +2,32 @@
 
 ## V14 · 2026-12-23
 
-### Ajouté
-- Correction de l'ombre sous le menton (`SP Chin Shadow`).
-- Modules de cheveux : `SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights` et `SP Hair Debug`.
-- Cadres, titres et panneaux dans tous les groupes de nœuds du shader.
-- Images et GIF dans le README.
+### Added
+- Fix for the shadow under the chin (`SP Chin Shadow`).
+- Hair modules: `SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights` and `SP Hair Debug`.
+- Frames, titles and panels in all the shader's node groups.
+- Images and a GIF in the README.
 
-### Modifié
-- `SP Hair` : 22 % de nœuds en moins à calculer, avec le même rendu.
+### Changed
+- `SP Hair`: 22% fewer nodes to compute, with the same render.
+- Documentation is now in English, including the copy inside the .blend file.
 
-### Compatibilité
-- Les entrées des groupes n'ont pas changé. Seul le dessous du menton est différent de la V12.4.
-- Pour mettre à jour un projet, importe les nouveaux matériaux avec **Append**. Les anciens restent en V12.4.
+### Compatibility
+- Group inputs have not changed. Only the area under the chin looks different from V12.4.
+- To update a project, bring in the new materials with **Append**. The old ones stay on V12.4.
 
 ## V12.4 · 2026-12-22
 
-Première version autonome. Le code des nœuds est celui de la V12.4 utilisée dans Gacha Setup.
+First standalone version. The node code is the one used by V12.4 in Gacha Setup.
 
-### Ajouté
-- 11 matériaux EEVEE et 23 groupes de nœuds, marqués comme assets.
-- Groupe `SP Settings` : heure, pluie, ombres, blush et reflets des yeux, réglables sans plugin.
-- Image neutre `SP_Neutral_Matcap.png` pour les reflets des métaux.
+### Added
+- 11 EEVEE materials and 23 node groups, marked as assets.
+- `SP Settings` group: time of day, rain, shadows, blush and eye reflections, all adjustable without an add-on.
+- Neutral image `SP_Neutral_Matcap.png` for metal reflections.
 
-### Différences avec la V12.4 intégrée à Gacha Setup
-- Les drivers reliés au contrôleur du personnage sont remplacés par `SP Settings`.
-- La matcap du jeu est remplacée par l'image neutre. Les métaux diffèrent tant que tu n'as pas chargé `T_Matcap_26`.
-- Les gouttes de pluie utilisent les coordonnées de l'objet et non la pose de repos. Elles peuvent glisser sur un maillage déformé.
-- `Cast Shadows` vaut 0 par défaut, car il n'y a pas de soleil de rig.
-- Import automatique, panneau Character Settings, rig et géométrie des contours ne sont pas inclus.
+### Differences from V12.4 inside Gacha Setup
+- `SP Settings` replaces the drivers linked to the character's controller.
+- The neutral image replaces the game's matcap. Metals look different until you load `T_Matcap_26`.
+- Raindrops use object coordinates instead of the rest pose. They may slide on a deforming mesh.
+- `Cast Shadows` is 0 by default because there is no rig sun.
+- Automatic import, the Character Settings panel, the rig and the outline geometry are not included.

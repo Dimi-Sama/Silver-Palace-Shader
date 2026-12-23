@@ -1,76 +1,83 @@
 # Silver Palace Shader · V14
 
-<p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animée avec le shader"></p>
+<p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animated with the shader"></p>
 
-Bibliothèque autonome de matériaux pour **Blender EEVEE**, testée avec Blender 5.3.1. Elle contient 11 matériaux et 29 groupes de nœuds. Aucun plugin, personnage ou script Python n’est nécessaire pour ouvrir les matériaux. Les textures de ton personnage sont à brancher manuellement.
+A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1. It contains 11 materials and 29 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
 
-![Trois poses d'Ashley](images/ashley_poses.jpg)
+![Alf, Rosy and Ashley](images/characters.jpg)
 
-![Visage et cheveux de près](images/ashley_visage.jpg)
+The same settings drive the time of day and the rain on every material:
 
-*Rendus EEVEE de la V14 sur un personnage complet : rig, contours, éclairage et textures du jeu. Rien de tout ça n'est inclus ici.*
+![Rosy at noon, at sunset, at night and in the rain](images/time_of_day.jpg)
 
-## Quoi de neuf
+![Three poses of Ashley](images/ashley_poses.jpg)
 
-- **Cheveux** : le groupe est découpé en modules (`SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights`, `SP Hair Debug`). 22 % de nœuds en moins à calculer, même rendu.
-- **Menton** : la marche d'ombre visible par en dessous a disparu.
-- **Nœuds rangés** : des cadres de couleur, des titres et des entrées regroupées en panneaux.
+![Face and hair close-up](images/ashley_face.jpg)
 
-![Le groupe SP Hair](images/nodes_cheveux.png)
+*EEVEE renders of V14 on complete characters, with rig, outlines, lighting and game textures. None of these are included here.*
 
-Le détail est dans le [changelog](CHANGELOG.md).
+## What's new
 
-## Premier essai
+- **Hair**: the group is split into modules (`SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights`, `SP Hair Debug`). It computes 22% fewer nodes for the same render.
+- **Chin**: the hard shadow step visible from below is gone.
+- **Tidy nodes**: coloured frames, titles, and inputs grouped into panels.
 
-1. Télécharge [Silver_Palace_Shader.blend](Silver_Palace_Shader.blend). Le fichier est une bibliothèque. Sa scène vide est volontaire.
-2. Dans ton projet Blender, passe sur EEVEE. Utilise **File → Append** (Fichier → Ajouter), ouvre le fichier, puis **Material**. Sélectionne les matériaux voulus en une fois pour partager les réglages.
-3. Sur un objet, choisis **SP 01 Fabric** dans la liste des matériaux. Dans le Shader Editor, modifie **Base Color** ou branche la sortie Color de ta texture de couleur en sRGB. Active Material Preview ou Rendered.
-4. Sélectionne le bloc vert **SP Settings** et appuie sur **Tab**. Modifie **Hour** de 16 à 23 pour passer à la nuit. Reviens au matériau avec le chemin de navigation de l’éditeur. Les nœuds de réglage sont partagés entre les matériaux du même import.
+![The SP Hair group](images/hair_nodes.png)
 
-## Matériaux
+See the [changelog](CHANGELOG.md) for details.
 
-| Matériau | Entrées principales |
+## Getting started
+
+1. Download [Silver_Palace_Shader.blend](Silver_Palace_Shader.blend). The file is a library, so its scene is empty on purpose.
+2. In your Blender project, switch to EEVEE. Use **File → Append**, open the file, then **Material**. Select all the materials you want at once so that they share the same settings.
+3. On an object, pick **SP 01 Fabric** in the material list. In the Shader Editor, change **Base Color** or connect the Color output of your sRGB colour texture. Turn on Material Preview or Rendered.
+4. Select the green **SP Settings** node and press **Tab**. Change **Hour** from 16 to 23 to switch to night, then go back to the material with the editor's breadcrumbs. Materials appended together share these settings.
+
+## Materials
+
+| Material | Main inputs |
 |---|---|
-| 01 Fabric et 02 Metal | Base Color et MRA. Dans MRA, le rouge pilote le métal, le vert la rugosité et le bleu l’occlusion. |
-| 03 Skin | Peau du corps, masque MRA et Wet Mask. |
-| 04 Face | Couleur, SDF et SDF Flipped. Pour les exports SP, utilise UV1 et sa version miroir en X pour ces deux cartes. Le blush utilise UV0. |
-| 05 Hair et 06 Fringe | Couleur, Alpha et Aniso Mask avec des coordonnées UV0. Le fondu local de la frange utilise l’attribut SP_Fringe. |
-| 07 Iris, 08 Cornea, 09 Iris Ring et 10 Lash Shadow | Quatre couches à affecter aux surfaces correspondantes de l’œil. La cornée utilise Matcap, Matcap Alpha et Emission Tex. |
-| 11 Outline | Matériau pour une coque de contour à normales inversées. La géométrie du contour reste à créer. |
+| 01 Fabric and 02 Metal | Base Color and MRA. In MRA, red is metallic, green is roughness and blue is occlusion. |
+| 03 Skin | Body skin, MRA mask and Wet Mask. |
+| 04 Face | Colour, SDF and SDF Flipped. For SP exports, use UV1 and its X-mirrored version for these two maps. Blush uses UV0. |
+| 05 Hair and 06 Fringe | Colour, Alpha and Aniso Mask with UV0 coordinates. The local fringe fade uses the SP_Fringe attribute. |
+| 07 Iris, 08 Cornea, 09 Iris Ring and 10 Lash Shadow | Four layers to assign to the matching eye surfaces. The cornea uses Matcap, Matcap Alpha and Emission Tex. |
+| 11 Outline | Material for an inverted-hull outline. You still have to create the outline geometry. |
 
-Charge les masques de données en **Non-Color**. Sélectionne un groupe puis utilise **Ctrl + H** pour révéler les prises masquées. Tu peux aussi importer directement un groupe via **File → Append → NodeTree**.
+Load data masks as **Non-Color**. Select a group and press **Ctrl + H** to reveal hidden sockets. You can also append a single group with **File → Append → NodeTree**.
 
-## Retrouver le métal du jeu
+## Getting the in-game metal look
 
-La texture de reflet du jeu n'est pas distribuée. Une image neutre la remplace, donc les métaux n'ont pas exactement l'aspect des images ci-dessus. Pour le retrouver avec ton propre export de Silver Palace :
+The game's reflection texture is not distributed. A neutral image replaces it, so metals don't look exactly like the images above. To get the original look with your own Silver Palace export:
 
-1. Sélectionne le groupe **SP Master Shader** du matériau et appuie sur **Tab**, puis fais de même sur **SP Metal**.
-2. Dans le nœud **Metal Matcap**, ouvre `T_Matcap_26.png` et garde l'espace colorimétrique **sRGB**.
+1. Select the material's **SP Master Shader** group and press **Tab**, then do the same on **SP Metal**.
+2. In the **Metal Matcap** node, open `T_Matcap_26.png` and keep the **sRGB** colour space.
 
-Le changement s'applique à tous les matériaux du même import.
+The change applies to all materials appended together.
 
-## Où modifier quoi
+## What to edit
 
-| Pour changer | Ouvrir |
+| To change | Open |
 |---|---|
-| La forme de tous les reflets de cheveux | `SP Hair Lobe` |
-| Un seul reflet de cheveux | `SP Hair`, cadre « Highlight Lobes » |
-| La transparence des mèches | `SP Hair Opacity` |
-| L'ombre sous le menton | `SP Chin Shadow` |
-| Le bord entre ombre et lumière | `SP Lighting` |
-| Le blush | `SP Blush` |
-| La pluie | `SP Wet Surface` |
-| Les couleurs selon l'heure | `SP Atmosphere` |
-| La couleur finale de tous les matériaux | `SP Color Response` |
+| The shape of all hair highlights | `SP Hair Lobe` |
+| A single hair highlight | `SP Hair`, "Highlight Lobes" frame |
+| Hair strand transparency | `SP Hair Opacity` |
+| The shadow under the chin | `SP Chin Shadow` |
+| The edge between light and shadow | `SP Lighting` |
+| Blush | `SP Blush` |
+| Rain | `SP Wet Surface` |
+| Colours by time of day | `SP Atmosphere` |
+| The final colour of every material | `SP Color Response` |
 
-## Réglages et limites
+## Settings and limitations
 
-- **Hour** règle la palette de 0 à 24 heures. **Rig Light Dir** règle la direction sur les matériaux. Par défaut, **Cast Shadows** vaut 0 pour fonctionner sans le soleil du rig. Pour les ombres portées, ajoute une lumière de scène, active Scene Lights et ajuste Cast Shadows et Shadow Ref.
-- **Rain**, **Residual Wetness** et **Drops** règlent la pluie et les surfaces humides. Les gouttes utilisent les coordonnées de l’objet et peuvent glisser sur un maillage déformé.
-- **Blush**, **Blush Size**, **Blush Nose** et **Blush Color** pilotent les joues et le nez. La position des joues est générique et dépend des UV.
-- **Eye Reflection** règle le reflet mobile. **Eye Catchlights** règle les éclats peints.
-- Les masques SP_Neck et SP_Fringe sont facultatifs. Sans eux, le raccord de cou et le fondu local restent inactifs. L'option qui coupe l'ombre des cheveux sur le visage dépend des lumières du rig et n'est donc pas incluse. Il n’y a ni import automatique, ni panneau Character Settings, ni génération de rig dans cette bibliothèque.
+- **Hour** sets the palette from 0 to 24 hours. **Rig Light Dir** sets the light direction on the materials. **Cast Shadows** is 0 by default so that the library works without the rig's sun. For cast shadows, add a light to the scene, turn on Scene Lights, then adjust Cast Shadows and Shadow Ref.
+- **Rain**, **Residual Wetness** and **Drops** control rain and wet surfaces. Drops use object coordinates and may slide on a deforming mesh.
+- **Blush**, **Blush Size**, **Blush Nose** and **Blush Color** control the cheeks and nose. Cheek placement is generic and depends on the UVs.
+- **Eye Reflection** controls the moving reflection. **Eye Catchlights** controls the painted catchlights.
+- The SP_Neck and SP_Fringe masks are optional. Without them, the neck blend and the local fringe fade stay off.
+- The option that removes hair shadows from the face relies on the rig lights, so it is not included. This library has no automatic import, Character Settings panel or rig generation.
 
-## Crédits et licence
+## Credits and license
 
-Distribué sous [GNU GPL v3](LICENSE) ou ultérieure. Voir les [crédits et la provenance des éléments](CREDITS.md) et le [changelog](CHANGELOG.md). Projet de fans, sans lien avec Silver Studio ou Elementa.
+Released under the [GNU GPL v3](LICENSE) or later. See the [credits and origin of each element](CREDITS.md) and the [changelog](CHANGELOG.md). This is a fan project, not affiliated with Silver Studio or Elementa.
