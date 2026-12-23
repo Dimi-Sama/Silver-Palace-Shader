@@ -26,7 +26,13 @@ The same settings drive the time of day and the rain on every material:
 
 See the [changelog](CHANGELOG.md) for details.
 
-## Getting started
+## Recommended: Gacha Setup
+
+I recommend using [Gacha Setup](https://github.com/PaoloESAN/gacha-setup), since I made my shader with it in mind. The add-on takes care of the character import, textures, rig, outlines and lights, which you have to set up by hand with this library.
+
+Use the files here if you want the materials on their own, or for a character you set up yourself.
+
+## Getting started with the library
 
 1. Download the file for your version. It is a library, so its scene is empty on purpose.
    - Blender 5.3: [Silver_Palace_Shader.blend](Silver_Palace_Shader.blend)
