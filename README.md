@@ -1,8 +1,8 @@
-# Silver Palace Shader · V14
+# Silver Palace Shader · V15
 
 <p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animated with the shader"></p>
 
-A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1 and Goo Engine 4.4.3. It contains 11 materials and 29 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
+A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1 and Goo Engine 4.4.3. It contains 11 materials and 51 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
 
 ![Alf, Munin and Rosy](images/characters.jpg)
 
@@ -14,13 +14,29 @@ The same settings drive the time of day and the rain on every material:
 
 ![Face and hair close-up](images/ashley_face.jpg)
 
-*EEVEE renders of V14 on complete characters, with rig, outlines, lighting and game textures. None of these are included here.*
+*EEVEE renders made with V14, which looks the same, on complete characters, with rig, outlines, lighting and game textures. None of these are included here.*
 
-## What's new
+## What's new in V15
 
-- **Hair**: the group is split into modules (`SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights`, `SP Hair Debug`). It computes 22% fewer nodes for the same render.
-- **Chin**: the hard shadow step visible from below is gone.
-- **Tidy nodes**: coloured frames, titles, and inputs grouped into panels.
+The look is the same as V14. The nodes are now easy to read:
+
+- **Numbered steps**: open a group and follow it from left to right, for example Light, Rain, Light & Shade, Final Color. Each step has a line of help.
+- **Small groups with clear names**: the long calculations moved to groups such as `SP Iris`, `SP Skin Tone` or `SP Hair Sheen`.
+- **Tooltips**: hover over an input of the fabric, skin, face, hair and eye groups to see what it does.
+
+| Group | Nodes in V14 | Nodes in V15 |
+|---|---|---|
+| `SP Master Shader` (fabric and metal) | 228 | 27 |
+| `SP Body Skin` | 242 | 38 |
+| `SP Face` | 141 | 31 |
+| `SP Hair` | 169 | 41 |
+| `SP Eyes` | 111 | 28 |
+
+The skin group:
+
+![The SP Body Skin group](images/skin_nodes.png)
+
+The hair group:
 
 ![The SP Hair group](images/hair_nodes.png)
 
@@ -66,7 +82,7 @@ Load data masks as **Non-Color**. Select a group and press **Ctrl + H** to revea
 
 The game's reflection texture is not distributed. A neutral image replaces it, so metals don't look exactly like the images above. To get the original look with your own Silver Palace export:
 
-1. Select the material's **SP Master Shader** group and press **Tab**, then do the same on **SP Metal**.
+1. Select the material's **SP Master Shader** group and press **Tab**, then do the same on **SP Metal** and **SP Metal Matcap**.
 2. In the **Metal Matcap** node, open `T_Matcap_26.png` and keep the **sRGB** colour space.
 
 The change applies to all materials appended together.
@@ -76,10 +92,14 @@ The change applies to all materials appended together.
 | To change | Open |
 |---|---|
 | The shape of all hair highlights | `SP Hair Lobe` |
-| A single hair highlight | `SP Hair`, "Highlight Lobes" frame |
+| A single hair highlight | `SP Hair`, "4 · Highlight Bands" frame |
+| The color of the hair highlights | `SP Hair Highlight Color` |
 | Hair strand transparency | `SP Hair Opacity` |
 | The shadow under the chin | `SP Chin Shadow` |
 | The edge between light and shadow | `SP Lighting` |
+| The skin tone of the face and body | `SP Skin Tone` |
+| The iris | `SP Iris` |
+| The studio reflected by metals | `SP Metal Studio` |
 | Blush | `SP Blush` |
 | Rain | `SP Wet Surface` |
 | Colours by time of day | `SP Atmosphere` |

@@ -1,5 +1,19 @@
 # Changelog
 
+## V15 · 2026-12-23
+
+### Changed
+- The fabric, metal, skin, face, hair and eye groups are split into numbered steps, with a line of help in each frame. The main groups went from 111–242 nodes to 27–41.
+- New small groups hold the calculations, such as `SP Metal Studio`, `SP Skin Tone`, `SP Iris` and `SP Hair Highlight Color`.
+- The metal reflection texture is now in `SP Metal Matcap`, inside `SP Metal`.
+
+### Added
+- Tooltips on the inputs of the fabric, metal, skin, face, hair and eye groups.
+
+### Compatibility
+- Same look as V14.2, and the inputs of the materials have not changed.
+- To update a project, bring in the new materials with **Append**. The old ones stay on V14.2.
+
 ## V14.2 · 2026-12-23
 
 ### Fixed
