@@ -6,6 +6,7 @@ Standalone EEVEE library, prepared on 23 December 2026 from the materials of the
 
 - **[Gacha Setup](https://github.com/PaoloESAN/gacha-setup)**, by **Zutomi** and its contributors: the project this shader was developed in, and the render reference for Silver Palace. Thanks to **Gladius Tyrfing** for their contribution to the original Silver Palace shader, listed in the [project credits](https://gacha-setup.pages.dev/credits/).
 - **[The original Setup Wizard](https://github.com/michael-gh1/Addons-And-Tools-For-Blender-miHoYo-Shaders)**, which Gacha Setup is derived from.
+- **Kythera**, for the Zenless Zone Zero shader, and **[JaredNyts](https://github.com/nytsjared)**, for [Gustling Waters](https://github.com/nytsjared/Gustling-Waters) (Wuthering Waves) and the Punishing: Gray Raven shader: major inspirations for how this shader is built and how it works.
 - **Silver Studio and Elementa**: the world and art direction of Silver Palace, used as the visual reference.
 - **Adaptation**: Dimi-Sama (ShikiKaizer_). The formulas are an empirical reconstruction of the look, made without the game's source code.
 

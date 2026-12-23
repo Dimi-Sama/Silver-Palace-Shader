@@ -94,6 +94,15 @@ The change applies to all materials appended together.
 - The SP_Neck and SP_Fringe masks are optional. Without them, the neck blend and the local fringe fade stay off.
 - The option that removes hair shadows from the face relies on the rig lights, so it is not included. This library has no automatic import, Character Settings panel or rig generation.
 
+## Special thanks
+
+Two shader creators inspired me a lot, especially in how a character shader is built and how it works:
+
+- **Kythera**, for the Zenless Zone Zero shader.
+- **[JaredNyts](https://github.com/nytsjared)**, for [Gustling Waters](https://github.com/nytsjared/Gustling-Waters) (Wuthering Waves) and the Punishing: Gray Raven shader.
+
+Thank you both!
+
 ## Credits and license
 
 Released under the [GNU GPL v3](LICENSE) or later. See the [credits and origin of each element](CREDITS.md) and the [changelog](CHANGELOG.md). This is a fan project, not affiliated with Silver Studio or Elementa.
