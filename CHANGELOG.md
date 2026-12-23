@@ -1,5 +1,13 @@
 # Changelog
 
+## V14.1 · 2026-12-23
+
+### Added
+- `Silver_Palace_Shader_Goo_4.4.blend`, a version of the library for Goo Engine 4.4.
+
+### Compatibility
+- The materials in the Blender 5.3 file have not changed since V14.
+
 ## V14 · 2026-12-23
 
 ### Added

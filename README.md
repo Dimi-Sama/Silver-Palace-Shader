@@ -2,7 +2,7 @@
 
 <p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animated with the shader"></p>
 
-A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1. It contains 11 materials and 29 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
+A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1 and Goo Engine 4.4.3. It contains 11 materials and 29 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
 
 ![Alf, Munin and Rosy](images/characters.jpg)
 
@@ -28,10 +28,20 @@ See the [changelog](CHANGELOG.md) for details.
 
 ## Getting started
 
-1. Download [Silver_Palace_Shader.blend](Silver_Palace_Shader.blend). The file is a library, so its scene is empty on purpose.
+1. Download the file for your version. It is a library, so its scene is empty on purpose.
+   - Blender 5.3: [Silver_Palace_Shader.blend](Silver_Palace_Shader.blend)
+   - Goo Engine 4.4: [Silver_Palace_Shader_Goo_4.4.blend](Silver_Palace_Shader_Goo_4.4.blend)
 2. In your Blender project, switch to EEVEE. Use **File → Append**, open the file, then **Material**. Select all the materials you want at once so that they share the same settings.
 3. On an object, pick **SP 01 Fabric** in the material list. In the Shader Editor, change **Base Color** or connect the Color output of your sRGB colour texture. Turn on Material Preview or Rendered.
 4. Select the green **SP Settings** node and press **Tab**. Change **Hour** from 16 to 23 to switch to night, then go back to the material with the editor's breadcrumbs. Materials appended together share these settings.
+
+## Goo Engine
+
+Goo Engine 4.4 can't open files saved in Blender 5.3, so it has its own file with the same materials and settings. The only node change is in the hair, where three Math nodes replace a Vector Math operation that 4.4 doesn't have.
+
+- Use Goo Engine's default **EEVEE**. EEVEE Next also works, but shadows can look grainy.
+- If you use a sun with cast shadows, set its cascade **Max Distance** to about 30 m and its **Bias** to 0.1, and set the cascaded shadow size to 4096 in the render settings. With the default values, cast shadows can be missing.
+- If the face casts unwanted shadows on itself, turn on **Check Self Shadowing** in the face material settings.
 
 ## Materials
 
