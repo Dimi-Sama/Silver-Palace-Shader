@@ -1,6 +1,24 @@
-# Silver Palace Shader · V12.4
+# Silver Palace Shader · V14
 
-Bibliothèque autonome de matériaux pour **Blender EEVEE**, testée avec Blender 5.3.1. Elle contient 11 matériaux et 23 groupes de nœuds. Aucun plugin, personnage ou script Python n’est nécessaire pour ouvrir les matériaux. Les textures de ton personnage sont à brancher manuellement.
+<p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animée avec le shader"></p>
+
+Bibliothèque autonome de matériaux pour **Blender EEVEE**, testée avec Blender 5.3.1. Elle contient 11 matériaux et 29 groupes de nœuds. Aucun plugin, personnage ou script Python n’est nécessaire pour ouvrir les matériaux. Les textures de ton personnage sont à brancher manuellement.
+
+![Trois poses d'Ashley](images/ashley_poses.jpg)
+
+![Visage et cheveux de près](images/ashley_visage.jpg)
+
+*Rendus EEVEE de la V14 sur un personnage complet : rig, contours, éclairage et textures du jeu. Rien de tout ça n'est inclus ici.*
+
+## Quoi de neuf
+
+- **Cheveux** : le groupe est découpé en modules (`SP Hair Lobe`, `SP Hair Opacity`, `SP Hair Menu Lights`, `SP Hair Debug`). 22 % de nœuds en moins à calculer, même rendu.
+- **Menton** : la marche d'ombre visible par en dessous a disparu.
+- **Nœuds rangés** : des cadres de couleur, des titres et des entrées regroupées en panneaux.
+
+![Le groupe SP Hair](images/nodes_cheveux.png)
+
+Le détail est dans le [changelog](CHANGELOG.md).
 
 ## Premier essai
 
@@ -22,14 +40,28 @@ Bibliothèque autonome de matériaux pour **Blender EEVEE**, testée avec Blende
 
 Charge les masques de données en **Non-Color**. Sélectionne un groupe puis utilise **Ctrl + H** pour révéler les prises masquées. Tu peux aussi importer directement un groupe via **File → Append → NodeTree**.
 
-## Retrouver le métal de la V12.4
+## Retrouver le métal du jeu
 
-La texture de reflet du jeu n'est pas distribuée. Une image neutre la remplace, donc les métaux n'ont pas exactement l'aspect de la V12.4. Pour le retrouver avec ton propre export de Silver Palace :
+La texture de reflet du jeu n'est pas distribuée. Une image neutre la remplace, donc les métaux n'ont pas exactement l'aspect des images ci-dessus. Pour le retrouver avec ton propre export de Silver Palace :
 
 1. Sélectionne le groupe **SP Master Shader** du matériau et appuie sur **Tab**, puis fais de même sur **SP Metal**.
 2. Dans le nœud **Metal Matcap**, ouvre `T_Matcap_26.png` et garde l'espace colorimétrique **sRGB**.
 
 Le changement s'applique à tous les matériaux du même import.
+
+## Où modifier quoi
+
+| Pour changer | Ouvrir |
+|---|---|
+| La forme de tous les reflets de cheveux | `SP Hair Lobe` |
+| Un seul reflet de cheveux | `SP Hair`, cadre « Highlight Lobes » |
+| La transparence des mèches | `SP Hair Opacity` |
+| L'ombre sous le menton | `SP Chin Shadow` |
+| Le bord entre ombre et lumière | `SP Lighting` |
+| Le blush | `SP Blush` |
+| La pluie | `SP Wet Surface` |
+| Les couleurs selon l'heure | `SP Atmosphere` |
+| La couleur finale de tous les matériaux | `SP Color Response` |
 
 ## Réglages et limites
 
@@ -37,7 +69,7 @@ Le changement s'applique à tous les matériaux du même import.
 - **Rain**, **Residual Wetness** et **Drops** règlent la pluie et les surfaces humides. Les gouttes utilisent les coordonnées de l’objet et peuvent glisser sur un maillage déformé.
 - **Blush**, **Blush Size**, **Blush Nose** et **Blush Color** pilotent les joues et le nez. La position des joues est générique et dépend des UV.
 - **Eye Reflection** règle le reflet mobile. **Eye Catchlights** règle les éclats peints.
-- Les masques SP_Neck et SP_Fringe sont facultatifs. Sans eux, le raccord de cou et le fondu local restent inactifs. Il n’y a ni import automatique, ni panneau Character Settings, ni génération de rig dans cette bibliothèque.
+- Les masques SP_Neck et SP_Fringe sont facultatifs. Sans eux, le raccord de cou et le fondu local restent inactifs. L'option qui coupe l'ombre des cheveux sur le visage dépend des lumières du rig et n'est donc pas incluse. Il n’y a ni import automatique, ni panneau Character Settings, ni génération de rig dans cette bibliothèque.
 
 ## Crédits et licence
 
