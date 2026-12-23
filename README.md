@@ -4,7 +4,7 @@
 
 A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1. It contains 11 materials and 29 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
 
-![Alf, Rosy and Ashley](images/characters.jpg)
+![Alf, Munin and Rosy](images/characters.jpg)
 
 The same settings drive the time of day and the rain on every material:
 

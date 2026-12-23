@@ -21,7 +21,7 @@ Gacha Setup is distributed under the GPL v3 and declares `GPL-3.0-or-later` in i
 
 ## README images
 
-Fan renders by Dimi-Sama. The characters Alf, Rosy and Ashley and their textures belong to the publishers of Silver Palace and are not covered by this library's license. The animation is not included.
+Fan renders by Dimi-Sama. The characters Alf, Munin, Rosy and Ashley and their textures belong to the publishers of Silver Palace and are not covered by this library's license. The animation is not included.
 
 ## Not included
 
