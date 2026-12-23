@@ -7,7 +7,7 @@ Standalone EEVEE library, prepared on 23 December 2026 from the materials of the
 - **[Gacha Setup](https://github.com/PaoloESAN/gacha-setup)**, by **Zutomi** and its contributors: the project this shader was developed in, and the render reference for Silver Palace. Thanks to **Gladius Tyrfing** for their contribution to the original Silver Palace shader, listed in the [project credits](https://gacha-setup.pages.dev/credits/).
 - **[The original Setup Wizard](https://github.com/michael-gh1/Addons-And-Tools-For-Blender-miHoYo-Shaders)**, which Gacha Setup is derived from.
 - **Silver Studio and Elementa**: the world and art direction of Silver Palace, used as the visual reference.
-- **Adaptation**: Dimi-Sama. The formulas are an empirical reconstruction of the look, made without the game's source code.
+- **Adaptation**: Dimi-Sama (ShikiKaizer_). The formulas are an empirical reconstruction of the look, made without the game's source code.
 
 ## Origin and license of each element
 
@@ -21,7 +21,7 @@ Gacha Setup is distributed under the GPL v3 and declares `GPL-3.0-or-later` in i
 
 ## README images
 
-Fan renders by Dimi-Sama. The characters Alf, Munin, Rosy and Ashley and their textures belong to the publishers of Silver Palace and are not covered by this library's license. The animation is not included.
+Fan renders by Dimi-Sama (ShikiKaizer_). The characters Alf, Munin, Rosy and Ashley and their textures belong to the publishers of Silver Palace and are not covered by this library's license. The animation is not included.
 
 ## Not included
 
