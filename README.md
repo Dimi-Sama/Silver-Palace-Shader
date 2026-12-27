@@ -1,8 +1,8 @@
-# Silver Palace Shader · V15
+# Silver Palace Shader · V16
 
 <p align="center"><img src="images/ashley.gif" width="340" alt="Ashley animated with the shader"></p>
 
-A standalone material library for **Blender EEVEE**, tested with Blender 5.3.1 and Goo Engine 4.4.3. It contains 11 materials and 51 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
+A standalone material library for **Blender EEVEE**, tested with Blender 5.3 and Goo Engine 4.4.3. It contains 13 materials and 59 node groups. You don't need any add-on, character or Python script to open the materials. You connect your own character's textures by hand.
 
 ![Alf, Munin and Rosy](images/characters.jpg)
 
@@ -14,29 +14,23 @@ The same settings drive the time of day and the rain on every material:
 
 ![Face and hair close-up](images/ashley_face.jpg)
 
-*EEVEE renders made with V14, which looks the same, on complete characters, with rig, outlines, lighting and game textures. None of these are included here.*
+*Still images made with V14, animations below made with V16, on complete characters with rig, outlines, lighting and game textures. None of these are included here.*
 
-## What's new in V15
+## What's new in V16
 
-The look is the same as V14. The nodes are now easy to read:
+| Fire | Rain | Orbs |
+|:---:|:---:|:---:|
+| <img src="images/fire.gif" width="260" alt="Ashley's burning hair and dress"> | <img src="images/rain.gif" width="270" alt="Rain slowly wetting Munin"> | <img src="images/orb.gif" width="260" alt="Glowing orb on Munin's outfit"> |
 
-- **Numbered steps**: open a group and follow it from left to right, for example Light, Rain, Light & Shade, Final Color. Each step has a line of help.
-- **Small groups with clear names**: the long calculations moved to groups such as `SP Iris`, `SP Skin Tone` or `SP Hair Sheen`.
-- **Tooltips**: hover over an input of the fabric, skin, face, hair and eye groups to see what it does.
+- **Animated fire and orbs**: two new materials, `SP 12 Orb` and `SP 13 Flames`. They are fully procedural, no texture needed.
+- **New rain**: the character gets wet little by little and the water runs down.
+- **More effect groups**: fur, painted lights, energy lines, magic water and burning hair, ready to use in your own materials.
+- **Metals and eyes fixed**: in recent Blender versions, metals could jump from bright to dark when the camera moved, and eye reflections were wrong.
+- **Black fabric stays black**: the new **Highlight Tint** input gives the highlight the color of the cloth.
 
-| Group | Nodes in V14 | Nodes in V15 |
-|---|---|---|
-| `SP Master Shader` (fabric and metal) | 228 | 27 |
-| `SP Body Skin` | 242 | 38 |
-| `SP Face` | 141 | 31 |
-| `SP Hair` | 169 | 41 |
-| `SP Eyes` | 111 | 28 |
-
-The skin group:
+The numbered steps, small groups and tooltips from V15 are still there. The skin and hair groups:
 
 ![The SP Body Skin group](images/skin_nodes.png)
-
-The hair group:
 
 ![The SP Hair group](images/hair_nodes.png)
 
@@ -75,8 +69,19 @@ Goo Engine 4.4 can't open files saved in Blender 5.3, so it has its own file wit
 | 05 Hair and 06 Fringe | Colour, Alpha and Aniso Mask with UV0 coordinates. The local fringe fade uses the SP_Fringe attribute. |
 | 07 Iris, 08 Cornea, 09 Iris Ring and 10 Lash Shadow | Four layers to assign to the matching eye surfaces. The cornea uses Matcap, Matcap Alpha and Emission Tex. |
 | 11 Outline | Material for an inverted-hull outline. You still have to create the outline geometry. |
+| 12 Orb | Deep, Light and Edge colors. **Detail** is the pattern size: about 4 for a 1 m sphere, 70 for a small gem. |
+| 13 Flames | Flame and Core colors. Made for flat cards: U goes from the hair (0) to the outer edge (1), V from the tip (0) to the root (1). |
 
 Load data masks as **Non-Color**. Select a group and press **Ctrl + H** to reveal hidden sockets. You can also append a single group with **File → Append → NodeTree**.
+
+## Animating the fire, orbs and rain
+
+The effects read the time, in seconds, from a custom property on the object. Without it they show a still image. For each mesh that needs it:
+
+1. In **Object Properties → Custom Properties**, add a property and rename it `SP_Time` (type Float).
+2. Click its value, type `#frame/24` and press Enter. Replace 24 with the frame rate of your scene.
+
+Gacha Setup does this for you.
 
 ## Getting the in-game metal look
 
@@ -102,13 +107,15 @@ The change applies to all materials appended together.
 | The studio reflected by metals | `SP Metal Studio` |
 | Blush | `SP Blush` |
 | Rain | `SP Wet Surface` |
+| Fire and orbs | `SP Flames`, `SP Burning Hair` and `SP Orb` |
+| Fur | `SP Fur` |
 | Colours by time of day | `SP Atmosphere` |
 | The final colour of every material | `SP Color Response` |
 
 ## Settings and limitations
 
 - **Hour** sets the palette from 0 to 24 hours. **Rig Light Dir** sets the light direction on the materials. **Cast Shadows** is 0 by default so that the library works without the rig's sun. For cast shadows, add a light to the scene, turn on Scene Lights, then adjust Cast Shadows and Shadow Ref.
-- **Rain**, **Residual Wetness** and **Drops** control rain and wet surfaces. Drops use object coordinates and may slide on a deforming mesh.
+- **Rain**, **Residual Wetness** and **Drops** control rain and wet surfaces. Drops, orbs and flames use object coordinates and may slide on a deforming mesh.
 - **Blush**, **Blush Size**, **Blush Nose** and **Blush Color** control the cheeks and nose. Cheek placement is generic and depends on the UVs.
 - **Eye Reflection** controls the moving reflection. **Eye Catchlights** controls the painted catchlights.
 - The SP_Neck and SP_Fringe masks are optional. Without them, the neck blend and the local fringe fade stay off.

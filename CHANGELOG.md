@@ -1,5 +1,21 @@
 # Changelog
 
+## V16 · 2026-12-27
+
+### Added
+- `SP 12 Orb` and `SP 13 Flames` materials, animated and procedural.
+- Groups for fur, painted lights, energy lines, magic water, burning fluid and burning hair.
+- Rain that spreads little by little and runs down the surface.
+- **Highlight Tint** input on fabrics and metals: the highlight takes the color of the cloth.
+- `SP_Time` object property to animate the effects (see the README).
+
+### Fixed
+- Blender 5.3 added a hidden input to the Vector Transform node. The reflections of metals and eyes could be connected to it, so whole pieces of metal jumped from bright to dark when the camera moved.
+- Hair tips and fringes that fade to fully transparent are no longer cut off.
+
+### Compatibility
+- To update a project, bring in the new materials with **Append**. The old ones stay on V15.
+
 ## V15 · 2026-12-23
 
 ### Changed
